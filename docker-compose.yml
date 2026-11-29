@@ -1,0 +1,220 @@
+name: boliviadistribucion
+
+x-postgres-common: &postgres-common
+  image: postgres:16-alpine
+  environment:
+    POSTGRES_USER: bolivia
+    POSTGRES_PASSWORD: bolivia
+  command:
+    [
+      "postgres",
+      "-c", "max_prepared_transactions=64",
+      "-c", "wal_level=logical",
+      "-c", "max_replication_slots=16",
+      "-c", "max_wal_senders=16",
+      "-c", "max_logical_replication_workers=16",
+      "-c", "log_statement=none"
+    ]
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -U bolivia"]
+    interval: 5s
+    timeout: 4s
+    retries: 20
+  networks:
+    - bddnet
+
+services:
+  db_n1:
+    <<: *postgres-common
+    container_name: bd_n1_lapaz
+    environment:
+      POSTGRES_USER: bolivia
+      POSTGRES_PASSWORD: bolivia
+      POSTGRES_DB: n1_lp
+    volumes:
+      - n1_data:/var/lib/postgresql/data
+      - ./db/init/n1:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "54321:5432"
+
+  db_n2:
+    <<: *postgres-common
+    container_name: bd_n2_santacruz
+    environment:
+      POSTGRES_USER: bolivia
+      POSTGRES_PASSWORD: bolivia
+      POSTGRES_DB: n2_sc
+    volumes:
+      - n2_data:/var/lib/postgresql/data
+      - ./db/init/n2:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "54322:5432"
+
+  db_n3:
+    <<: *postgres-common
+    container_name: bd_n3_cochabamba
+    environment:
+      POSTGRES_USER: bolivia
+      POSTGRES_PASSWORD: bolivia
+      POSTGRES_DB: n3_cb
+    volumes:
+      - n3_data:/var/lib/postgresql/data
+      - ./db/init/n3:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "54323:5432"
+
+  db_n4:
+    <<: *postgres-common
+    container_name: bd_n4_tarija
+    environment:
+      POSTGRES_USER: bolivia
+      POSTGRES_PASSWORD: bolivia
+      POSTGRES_DB: n4_tj
+    volumes:
+      - n4_data:/var/lib/postgresql/data
+      - ./db/init/n4:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "54324:5432"
+
+  db_n5:
+    <<: *postgres-common
+    container_name: bd_n5_oruro
+    environment:
+      POSTGRES_USER: bolivia
+      POSTGRES_PASSWORD: bolivia
+      POSTGRES_DB: n5_or
+    volumes:
+      - n5_data:/var/lib/postgresql/data
+      - ./db/init/n5:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "54325:5432"
+
+  db_n6:
+    <<: *postgres-common
+    container_name: bd_n6_beni
+    environment:
+      POSTGRES_USER: bolivia
+      POSTGRES_PASSWORD: bolivia
+      POSTGRES_DB: n6_be
+    volumes:
+      - n6_data:/var/lib/postgresql/data
+      - ./db/init/n6:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "54326:5432"
+
+  backend:
+    build:
+      context: ./backend
+    container_name: bd_backend
+    environment:
+      PORT: 8080
+      POSTGRES_USER: bolivia
+      POSTGRES_PASSWORD: bolivia
+    depends_on:
+      db_n1:
+        condition: service_healthy
+      db_n2:
+        condition: service_healthy
+      db_n3:
+        condition: service_healthy
+      db_n4:
+        condition: service_healthy
+      db_n5:
+        condition: service_healthy
+      db_n6:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    networks:
+      - bddnet
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_WS_URL: /ws
+    container_name: bd_frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+    networks:
+      - bddnet
+
+  federation:
+    image: postgres:16-alpine
+    container_name: bd_federation
+    environment:
+      POSTGRES_USER: bolivia
+      POSTGRES_PASSWORD: bolivia
+      PGPASSWORD: bolivia
+    depends_on:
+      db_n1:
+        condition: service_healthy
+      db_n2:
+        condition: service_healthy
+      db_n3:
+        condition: service_healthy
+      db_n4:
+        condition: service_healthy
+      db_n5:
+        condition: service_healthy
+      db_n6:
+        condition: service_healthy
+    volumes:
+      - ./db/federation:/federation:ro
+    command: ["sh", "/federation/bootstrap.sh"]
+    restart: "no"
+    networks:
+      - bddnet
+
+  replication:
+    image: postgres:16-alpine
+    container_name: bd_replication
+    environment:
+      POSTGRES_USER: bolivia
+      POSTGRES_PASSWORD: bolivia
+      PGPASSWORD: bolivia
+    depends_on:
+      db_n1:
+        condition: service_healthy
+      db_n2:
+        condition: service_healthy
+      db_n3:
+        condition: service_healthy
+      db_n4:
+        condition: service_healthy
+      db_n5:
+        condition: service_healthy
+      db_n6:
+        condition: service_healthy
+    volumes:
+      - ./db/replication:/replication:ro
+    command: ["sh", "/replication/bootstrap.sh"]
+    restart: "no"
+    networks:
+      - bddnet
+
+  adminer:
+    image: adminer:4
+    container_name: bd_adminer
+    depends_on:
+      - db_n1
+    ports:
+      - "8081:8080"
+    environment:
+      ADMINER_DEFAULT_SERVER: db_n1
+    networks:
+      - bddnet
+
+volumes:
+  n1_data:
+  n2_data:
+  n3_data:
+  n4_data:
+  n5_data:
+  n6_data:
+
+networks:
+  bddnet:
+    driver: bridge

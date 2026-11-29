@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" font-family="Arial, Helvetica, sans-serif">
+  <style>
+    .title{fill:#0f172a;font-size:20px;font-weight:700}
+    .sub{fill:#475569;font-size:13px}
+    .th{fill:#1e293b}
+    .tht{fill:#fff;font-size:13px;font-weight:700}
+    .td{fill:#ffffff;stroke:#cbd5e1}
+    .td2{fill:#f8fafc;stroke:#cbd5e1}
+    .t{fill:#0f172a;font-size:12.5px}
+    .s{fill:#334155;font-size:12px}
+    .ok{fill:#166534;font-size:12px;font-weight:700}
+    .no{fill:#64748b;font-size:12px}
+    .pub{fill:#1d4ed8;font-size:12px;font-weight:700}
+    .subr{fill:#0369a1;font-size:12px}
+  </style>
+  <rect width="1400" height="760" fill="#fff"/>
+  <text class="title" x="40" y="42">Diagrama de Distribución Física — Fragmentación y Replicación por Nodo</text>
+  <text class="sub" x="40" y="66">Muestra qué datos almacena cada nodo (N1–N6), incluyendo sub-nodos: N4=TJ/CH, N5=OR/PO, N6=BE/PA.</text>
+
+  <!-- header -->
+  <g transform="translate(40,90)">
+    <rect class="th" x="0" y="0" width="250" height="44"/>
+    <rect class="th" x="250" y="0" width="175" height="44"/>
+    <rect class="th" x="425" y="0" width="175" height="44"/>
+    <rect class="th" x="600" y="0" width="175" height="44"/>
+    <rect class="th" x="775" y="0" width="175" height="44"/>
+    <rect class="th" x="950" y="0" width="175" height="44"/>
+    <rect class="th" x="1125" y="0" width="175" height="44"/>
+    <text class="tht" x="14" y="27">Tabla / Estrategia</text>
+    <text class="tht" x="264" y="27">N1 La Paz (LP)</text>
+    <text class="tht" x="439" y="27">N2 S. Cruz (SC)</text>
+    <text class="tht" x="614" y="27">N3 Cbba (CB)</text>
+    <text class="tht" x="789" y="27">N4 Tarija (TJ,CH)</text>
+    <text class="tht" x="964" y="27">N5 Oruro (OR,PO)</text>
+    <text class="tht" x="1139" y="27">N6 Beni (BE,PA)</text>
+
+    <!-- rows -->
+    <g transform="translate(0,44)">
+      <rect class="td" x="0" y="0" width="250" height="78"/><text class="t" x="14" y="24">VENTAS</text><text class="s" x="14" y="44">Fragmentación horizontal</text><text class="s" x="14" y="62">por departamento_id</text>
+      <rect class="td" x="250" y="0" width="175" height="78"/><text class="ok" x="264" y="28">LP</text><text class="s" x="264" y="48">9.000 filas</text>
+      <rect class="td" x="425" y="0" width="175" height="78"/><text class="ok" x="439" y="28">SC</text><text class="s" x="439" y="48">18.000 filas</text>
+      <rect class="td" x="600" y="0" width="175" height="78"/><text class="ok" x="614" y="28">CB</text><text class="s" x="614" y="48">9.000 filas</text>
+      <rect class="td" x="775" y="0" width="175" height="78"/><text class="ok" x="789" y="28">TJ, CH</text><text class="s" x="789" y="48">6.000 filas</text>
+      <rect class="td" x="950" y="0" width="175" height="78"/><text class="ok" x="964" y="28">OR, PO</text><text class="s" x="964" y="48">5.000 filas</text>
+      <rect class="td" x="1125" y="0" width="175" height="78"/><text class="ok" x="1139" y="28">BE, PA</text><text class="s" x="1139" y="48">3.000 filas</text>
+    </g>
+    <g transform="translate(0,122)">
+      <rect class="td2" x="0" y="0" width="250" height="62"/><text class="t" x="14" y="24">DETALLE_VENTA</text><text class="s" x="14" y="44">Horizontal, co-localizado con VENTAS</text>
+      <rect class="td2" x="250" y="0" width="175" height="62"/><text class="ok" x="264" y="34">Fragmento LP</text>
+      <rect class="td2" x="425" y="0" width="175" height="62"/><text class="ok" x="439" y="34">Fragmento SC</text>
+      <rect class="td2" x="600" y="0" width="175" height="62"/><text class="ok" x="614" y="34">Fragmento CB</text>
+      <rect class="td2" x="775" y="0" width="175" height="62"/><text class="ok" x="789" y="34">Fragmentos TJ,CH</text>
+      <rect class="td2" x="950" y="0" width="175" height="62"/><text class="ok" x="964" y="34">Fragmentos OR,PO</text>
+      <rect class="td2" x="1125" y="0" width="175" height="62"/><text class="ok" x="1139" y="34">Fragmentos BE,PA</text>
+    </g>
+    <g transform="translate(0,184)">
+      <rect class="td" x="0" y="0" width="250" height="62"/><text class="t" x="14" y="24">INVENTARIO / ALMACENES</text><text class="s" x="14" y="44">Local por almacén/departamento</text>
+      <rect class="td" x="250" y="0" width="175" height="62"/><text class="ok" x="264" y="34">Stock local LP</text>
+      <rect class="td" x="425" y="0" width="175" height="62"/><text class="ok" x="439" y="34">Stock local SC</text>
+      <rect class="td" x="600" y="0" width="175" height="62"/><text class="ok" x="614" y="34">Stock local CB</text>
+      <rect class="td" x="775" y="0" width="175" height="62"/><text class="ok" x="789" y="34">Stock local TJ/CH</text>
+      <rect class="td" x="950" y="0" width="175" height="62"/><text class="ok" x="964" y="34">Stock local OR/PO</text>
+      <rect class="td" x="1125" y="0" width="175" height="62"/><text class="ok" x="1139" y="34">Stock local BE/PA</text>
+    </g>
+    <g transform="translate(0,246)">
+      <rect class="td2" x="0" y="0" width="250" height="78"/><text class="t" x="14" y="24">CLIENTES_DATOS_GENERALES</text><text class="s" x="14" y="44">FC1 — horizontal por departamento</text><text class="s" x="14" y="62">(datos públicos/operativos)</text>
+      <rect class="td2" x="250" y="0" width="175" height="78"/><text class="ok" x="264" y="34">Clientes LP</text>
+      <rect class="td2" x="425" y="0" width="175" height="78"/><text class="ok" x="439" y="34">Clientes SC</text>
+      <rect class="td2" x="600" y="0" width="175" height="78"/><text class="ok" x="614" y="34">Clientes CB</text>
+      <rect class="td2" x="775" y="0" width="175" height="78"/><text class="ok" x="789" y="34">Clientes TJ, CH</text>
+      <rect class="td2" x="950" y="0" width="175" height="78"/><text class="ok" x="964" y="34">Clientes OR, PO</text>
+      <rect class="td2" x="1125" y="0" width="175" height="78"/><text class="ok" x="1139" y="34">Clientes BE, PA</text>
+    </g>
+    <g transform="translate(0,324)">
+      <rect class="td" x="0" y="0" width="250" height="78"/><text class="t" x="14" y="24">CLIENTES_FINANCIERO</text><text class="s" x="14" y="44">FC2 — fragmentación vertical</text><text class="s" x="14" y="62">(crédito/riesgo, sensible)</text>
+      <rect class="td" x="250" y="0" width="175" height="78"/><text class="ok" x="264" y="34">SOLO N1</text><text class="s" x="264" y="54">Centralizado</text>
+      <rect class="td" x="425" y="0" width="175" height="78"/><text class="no" x="439" y="38">No (acceso vía N1)</text>
+      <rect class="td" x="600" y="0" width="175" height="78"/><text class="no" x="614" y="38">No</text>
+      <rect class="td" x="775" y="0" width="175" height="78"/><text class="no" x="789" y="38">No</text>
+      <rect class="td" x="950" y="0" width="175" height="78"/><text class="no" x="964" y="38">No</text>
+      <rect class="td" x="1125" y="0" width="175" height="78"/><text class="no" x="1139" y="38">No</text>
+    </g>
+    <g transform="translate(0,402)">
+      <rect class="td2" x="0" y="0" width="250" height="92"/><text class="t" x="14" y="24">PRODUCTOS_CATALOGO</text><text class="s" x="14" y="44">Replicación total (500 productos)</text><text class="s" x="14" y="62">Actualización: pub/sub asíncrona</text><text class="s" x="14" y="80">desde N1 (logical replication)</text>
+      <rect class="td2" x="250" y="0" width="175" height="92"/><text class="pub" x="264" y="30">Réplica + PUBLICADOR</text><text class="s" x="264" y="52">catalogo_pub</text>
+      <rect class="td2" x="425" y="0" width="175" height="92"/><text class="subr" x="439" y="30">Réplica + SUSCRIPTOR</text><text class="s" x="439" y="52">catalogo_sub_n2</text>
+      <rect class="td2" x="600" y="0" width="175" height="92"/><text class="subr" x="614" y="30">Réplica + SUSCRIPTOR</text><text class="s" x="614" y="52">catalogo_sub_n3</text>
+      <rect class="td2" x="775" y="0" width="175" height="92"/><text class="subr" x="789" y="30">Réplica + SUSCRIPTOR</text><text class="s" x="789" y="52">catalogo_sub_n4</text>
+      <rect class="td2" x="950" y="0" width="175" height="92"/><text class="subr" x="964" y="30">Réplica + SUSCRIPTOR</text><text class="s" x="964" y="52">catalogo_sub_n5</text>
+      <rect class="td2" x="1125" y="0" width="175" height="92"/><text class="subr" x="1139" y="30">Réplica + SUSCRIPTOR</text><text class="s" x="1139" y="52">catalogo_sub_n6</text>
+    </g>
+  </g>
+
+  <text class="s" x="40" y="660">Reglas clave: VENTAS/DETALLE_VENTA por departamento_id (FV1–FV6). N4 incluye Chuquisaca (CH), N5 incluye Potosí (PO), N6 incluye Beni (BE).</text>
+  <text class="s" x="40" y="684">Clientes: FC1 distribuido por departamento; FC2 centralizado solo en N1. Catálogo: copia en todos, cambios asíncronos desde N1.</text>
+  <text class="s" x="40" y="708">Transparencia en N1: postgres_fdw + ventas_nacionales/detalle_venta_nacional/clientes_publicos_nacionales/join_cliente_lapaz_ventas_tarija.</text>
+  <text class="s" x="40" y="732">Consistencia en traspasos: 2PC con PREPARE TRANSACTION, COMMIT PREPARED y ROLLBACK PREPARED.</text>
+</svg>

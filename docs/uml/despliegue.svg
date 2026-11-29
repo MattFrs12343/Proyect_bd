@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" font-family="Arial, Helvetica, sans-serif">
+  <style>
+    .box{fill:#f8fafc;stroke:#334155;stroke-width:1.5}
+    .svc{fill:#eef2ff;stroke:#4f46e5;stroke-width:1.5}
+    .db{fill:#ecfdf5;stroke:#059669;stroke-width:1.5}
+    .bs{fill:#fff7ed;stroke:#ea580c;stroke-width:1.5}
+    .title{font-size:16px;font-weight:700;fill:#0f172a}
+    .t{font-size:12.5px;font-weight:700;fill:#0f172a}
+    .s{font-size:11px;fill:#334155}
+    .line{stroke:#475569;stroke-width:1.3;fill:none;marker-end:url(#a)}
+  </style>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#475569"/></marker></defs>
+  <rect class="box" x="15" y="15" width="1170" height="590" rx="10"/>
+  <text class="title" x="35" y="45">UML de Despliegue — BoliviaDistribución SGBDD (Docker Compose, red bddnet)</text>
+
+  <rect class="svc" x="40" y="80" width="210" height="95" rx="8"/>
+  <text class="t" x="58" y="105">Frontend / Nginx</text>
+  <text class="s" x="58" y="128">React, TypeScript, R3F</text>
+  <text class="s" x="58" y="146">Mapa, Panel, 2PC, BD</text>
+  <text class="s" x="58" y="164">Host: :5173 · VITE_WS_URL=/ws</text>
+
+  <rect class="svc" x="300" y="80" width="240" height="95" rx="8"/>
+  <text class="t" x="318" y="105">Backend coordinador</text>
+  <text class="s" x="318" y="128">Node.js, ws, pg</text>
+  <text class="s" x="318" y="146">GET /health, WS /ws</text>
+  <text class="s" x="318" y="164">snapshot/db_preview, 2PC</text>
+
+  <rect class="svc" x="590" y="80" width="170" height="95" rx="8"/>
+  <text class="t" x="608" y="105">Adminer</text>
+  <text class="s" x="608" y="128">Admin SQL web</text>
+  <text class="s" x="608" y="146">Host: :8081</text>
+  <text class="s" x="608" y="164">Servidor: db_n1..db_n6</text>
+
+  <rect class="bs" x="810" y="75" width="170" height="48" rx="8"/>
+  <text class="t" x="825" y="103">federation (one-shot)</text>
+  <rect class="bs" x="810" y="130" width="170" height="48" rx="8"/>
+  <text class="t" x="825" y="158">replication (one-shot)</text>
+  <rect class="box" x="1000" y="75" width="165" height="103" rx="8"/>
+  <text class="t" x="1015" y="100">Volúmenes</text>
+  <text class="s" x="1015" y="122">n1_data .. n6_data</text>
+  <text class="s" x="1015" y="140">Persistencia PostgreSQL</text>
+  <text class="s" x="1015" y="158">initdb en creación limpia</text>
+
+  <line class="line" x1="250" y1="127" x2="300" y2="127"/><text class="s" x="255" y="118">HTTP/WS</text>
+
+  <rect class="box" x="40" y="210" width="1125" height="370" rx="8"/>
+  <text class="title" x="58" y="238">Nodos PostgreSQL 16 — max_prepared_transactions=64, wal_level=logical (pub/sub)</text>
+
+  <g font-size="11">
+    <rect class="db" x="60" y="260" width="170" height="145" rx="8"/>
+    <text class="t" x="72" y="283">N1 · db_n1 · n1_lp</text><text class="s" x="72" y="303">:54321 · LP</text><text class="s" x="72" y="321">Coordinador/admin</text><text class="s" x="72" y="339">FC2 clientes_financiero</text><text class="s" x="72" y="357">FDW + vistas globales</text><text class="s" x="72" y="375">PUBLICATION catalogo_pub</text><text class="s" x="72" y="393">9.000 ventas LP</text>
+
+    <rect class="db" x="245" y="260" width="170" height="145" rx="8"/>
+    <text class="t" x="257" y="283">N2 · db_n2 · n2_sc</text><text class="s" x="257" y="303">:54322 · SC</text><text class="s" x="257" y="321">Alto volumen</text><text class="s" x="257" y="339">FC1, ventas, detalle, stock</text><text class="s" x="257" y="357">SUB catalogo_sub_n2</text><text class="s" x="257" y="375">18.000 ventas SC</text>
+
+    <rect class="db" x="430" y="260" width="170" height="145" rx="8"/>
+    <text class="t" x="442" y="283">N3 · db_n3 · n3_cb</text><text class="s" x="442" y="303">:54323 · CB</text><text class="s" x="442" y="321">Hub distribución</text><text class="s" x="442" y="339">FC1, ventas, detalle, stock</text><text class="s" x="442" y="357">SUB catalogo_sub_n3</text><text class="s" x="442" y="375">9.000 ventas CB</text>
+
+    <rect class="db" x="615" y="260" width="170" height="145" rx="8"/>
+    <text class="t" x="627" y="283">N4 · db_n4 · n4_tj</text><text class="s" x="627" y="303">:54324 · TJ, CH</text><text class="s" x="627" y="321">Sub-nodo Sur</text><text class="s" x="627" y="339">Fragmentos TJ/CH</text><text class="s" x="627" y="357">SUB catalogo_sub_n4</text><text class="s" x="627" y="375">6.000 ventas</text>
+
+    <rect class="db" x="800" y="260" width="170" height="145" rx="8"/>
+    <text class="t" x="812" y="283">N5 · db_n5 · n5_or</text><text class="s" x="812" y="303">:54325 · OR, PO</text><text class="s" x="812" y="321">Occidente/Minería</text><text class="s" x="812" y="339">Fragmentos OR/PO</text><text class="s" x="812" y="357">SUB catalogo_sub_n5</text><text class="s" x="812" y="375">5.000 ventas</text>
+
+    <rect class="db" x="985" y="260" width="160" height="145" rx="8"/>
+    <text class="t" x="997" y="283">N6 · db_n6 · n6_be</text><text class="s" x="997" y="303">:54326 · BE, PA</text><text class="s" x="997" y="321">Oriente/Amazonía</text><text class="s" x="997" y="339">Fragmentos BE/PA</text><text class="s" x="997" y="357">SUB catalogo_sub_n6</text><text class="s" x="997" y="375">3.000 ventas</text>
+  </g>
+
+  <path class="line" d="M420 175 L420 195 L145 195 L145 260"/>
+  <path class="line" d="M420 175 L420 195 L330 195 L330 260"/>
+  <path class="line" d="M420 175 L420 195 L515 195 L515 260"/>
+  <path class="line" d="M420 175 L420 195 L700 195 L700 260"/>
+  <path class="line" d="M420 175 L420 195 L885 195 L885 260"/>
+  <path class="line" d="M420 175 L420 195 L1065 195 L1065 260"/>
+  <text class="s" x="430" y="192">Consultas SQL, snapshots, 2PC (pg)</text>
+
+  <text class="s" x="60" y="440">Flujo 2PC (ej. N2→N6): backend coordina PREPARE TRANSACTION en participantes → READY → COMMIT PREPARED; falla → ABORT/ROLLBACK PREPARED.</text>
+  <text class="s" x="60" y="462">Flujo pub/sub catálogo: N1 publica cambios; N2–N6 aplican asíncronamente. Flujo transparencia: N1 (FDW) consulta N2–N6 y consolida ventas_nacionales/JOIN.</text>
+  <text class="s" x="60" y="484">Autonomía: docker stop/start de un nodo afecta solo ese nodo; 2PC no confirma sin participantes disponibles.</text>
+  <text class="s" x="60" y="520">Credenciales lab: usuario bolivia, contraseña bolivia. Redes internas por hostname Docker (db_n1..db_n6). Adminer/host usan localhost:54321–54326.</text>
+  <text class="s" x="60" y="542">Despliegue 100% reproducible: docker compose down -v && docker compose up --build -d</text>
+</svg>

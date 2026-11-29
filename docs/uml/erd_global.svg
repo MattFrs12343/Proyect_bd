@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="cf" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 M2,0 L2,10" fill="none" stroke="#475569" stroke-width="1.2"/></marker>
+    <marker id="co" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,5 L10,5 M2,0 L2,10 M6,0 A4,4 0 0 0 6,10" fill="none" stroke="#475569" stroke-width="1.2"/></marker>
+  </defs>
+  <style>
+    .bg{fill:#ffffff}
+    .entity{fill:#f8fafc;stroke:#1e293b;stroke-width:1.6}
+    .head{fill:#1e293b}
+    .htext{fill:#ffffff;font-size:15px;font-weight:700}
+    .attr{fill:#334155;font-size:13px}
+    .pk{fill:#0f172a;font-size:13px;font-weight:700}
+    .fk{fill:#334155;font-size:13px}
+    .type{fill:#64748b;font-size:12px}
+    .rel{stroke:#475569;stroke-width:1.4;fill:none}
+    .rtext{fill:#334155;font-size:12px;font-style:italic}
+    .title{fill:#0f172a;font-size:20px;font-weight:700}
+    .sub{fill:#475569;font-size:13px}
+    .note{fill:#64748b;font-size:12px}
+  </style>
+  <rect class="bg" x="0" y="0" width="1400" height="900"/>
+  <text class="title" x="40" y="42">Modelo ERD Global — BoliviaDistribución SGBDD</text>
+  <text class="sub" x="40" y="66">Notación: PK clave primaria | FK referencia lógica/foránea | cardinalidades indicadas en relaciones</text>
+
+  <!-- PRODUCTOS_CATALOGO -->
+  <g transform="translate(40,100)">
+    <rect class="entity" width="300" height="230" rx="8"/>
+    <rect class="head" width="300" height="38" rx="8"/>
+    <rect class="head" y="30" width="300" height="8"/>
+    <text class="htext" x="16" y="25">PRODUCTOS_CATALOGO</text>
+    <text class="pk" x="16" y="64">PK  id_producto</text><text class="type" x="190" y="64">SERIAL</text>
+    <text class="attr" x="16" y="90">    codigo_barras</text><text class="type" x="190" y="90">TEXT UNIQUE</text>
+    <text class="attr" x="16" y="116">    nombre</text><text class="type" x="190" y="116">TEXT</text>
+    <text class="attr" x="16" y="142">    descripcion</text><text class="type" x="190" y="142">TEXT</text>
+    <text class="attr" x="16" y="168">    precio_unitario</text><text class="type" x="190" y="168">NUMERIC(12,2)</text>
+    <text class="attr" x="16" y="194">    categoria</text><text class="type" x="190" y="194">TEXT</text>
+    <text class="note" x="16" y="220">Distribución: réplica total N1–N6</text>
+  </g>
+
+  <!-- CLIENTES_DATOS_GENERALES -->
+  <g transform="translate(400,100)">
+    <rect class="entity" width="320" height="250" rx="8"/>
+    <rect class="head" width="320" height="38" rx="8"/><rect class="head" y="30" width="320" height="8"/>
+    <text class="htext" x="16" y="25">CLIENTES_DATOS_GENERALES (FC1)</text>
+    <text class="pk" x="16" y="64">PK  id_cliente</text><text class="type" x="210" y="64">INT</text>
+    <text class="attr" x="16" y="90">    nit_ci</text><text class="type" x="210" y="90">TEXT</text>
+    <text class="attr" x="16" y="116">    razon_social</text><text class="type" x="210" y="116">TEXT</text>
+    <text class="attr" x="16" y="142">    telefono</text><text class="type" x="210" y="142">TEXT</text>
+    <text class="attr" x="16" y="168">    direccion</text><text class="type" x="210" y="168">TEXT</text>
+    <text class="fk" x="16" y="194">FK  departamento_id</text><text class="type" x="210" y="194">TEXT</text>
+    <text class="note" x="16" y="222">Fragmento público: horizontal por depto en N1–N6</text>
+    <text class="note" x="16" y="240">Uso: facturación/operación local</text>
+  </g>
+
+  <!-- CLIENTES_FINANCIERO -->
+  <g transform="translate(780,100)">
+    <rect class="entity" width="330" height="230" rx="8"/>
+    <rect class="head" width="330" height="38" rx="8" fill="#92400e"/><rect class="head" y="30" width="330" height="8" fill="#92400e"/>
+    <text class="htext" x="16" y="25">CLIENTES_FINANCIERO (FC2)</text>
+    <text class="pk" x="16" y="64">PK/FK id_cliente</text><text class="type" x="220" y="64">INT</text>
+    <text class="attr" x="16" y="90">    limite_credito</text><text class="type" x="220" y="90">NUMERIC(14,2)</text>
+    <text class="attr" x="16" y="116">    saldo_pendiente</text><text class="type" x="220" y="116">NUMERIC(14,2)</text>
+    <text class="attr" x="16" y="142">    calificacion_riesgo</text><text class="type" x="220" y="142">TEXT</text>
+    <text class="attr" x="16" y="168">    estado_credito</text><text class="type" x="220" y="168">TEXT</text>
+    <text class="note" x="16" y="198">Fragmento vertical: SOLO N1 (La Paz)</text>
+    <text class="note" x="16" y="216">Motivo: seguridad, auditoría y crédito</text>
+  </g>
+
+  <!-- ALMACENES -->
+  <g transform="translate(40,420)">
+    <rect class="entity" width="300" height="180" rx="8"/>
+    <rect class="head" width="300" height="38" rx="8"/><rect class="head" y="30" width="300" height="8"/>
+    <text class="htext" x="16" y="25">ALMACENES</text>
+    <text class="pk" x="16" y="64">PK  id_almacen</text><text class="type" x="190" y="64">SERIAL</text>
+    <text class="attr" x="16" y="90">    nombre_almacen</text><text class="type" x="190" y="90">TEXT</text>
+    <text class="fk" x="16" y="116">FK  departamento_id</text><text class="type" x="190" y="116">TEXT</text>
+    <text class="attr" x="16" y="142">    direccion</text><text class="type" x="190" y="142">TEXT</text>
+    <text class="note" x="16" y="170">Local por nodo/departamento</text>
+  </g>
+
+  <!-- INVENTARIO -->
+  <g transform="translate(40,660)">
+    <rect class="entity" width="300" height="180" rx="8"/>
+    <rect class="head" width="300" height="38" rx="8"/><rect class="head" y="30" width="300" height="8"/>
+    <text class="htext" x="16" y="25">INVENTARIO</text>
+    <text class="pk" x="16" y="64">PK  id_almacen</text><text class="type" x="190" y="64">INT</text>
+    <text class="pk" x="16" y="90">PK  id_producto</text><text class="type" x="190" y="90">INT</text>
+    <text class="attr" x="16" y="116">    stock_actual</text><text class="type" x="190" y="116">INT</text>
+    <text class="attr" x="16" y="142">    stock_minimo</text><text class="type" x="190" y="142">INT</text>
+    <text class="note" x="16" y="170">Stock local. Traspasos con 2PC</text>
+  </g>
+
+  <!-- VENTAS -->
+  <g transform="translate(400,420)">
+    <rect class="entity" width="320" height="240" rx="8"/>
+    <rect class="head" width="320" height="38" rx="8"/><rect class="head" y="30" width="320" height="8"/>
+    <text class="htext" x="16" y="25">VENTAS</text>
+    <text class="pk" x="16" y="64">PK  id_venta</text><text class="type" x="210" y="64">BIGSERIAL</text>
+    <text class="attr" x="16" y="90">    fecha_hora</text><text class="type" x="210" y="90">TIMESTAMP</text>
+    <text class="fk" x="16" y="116">FK  departamento_id</text><text class="type" x="210" y="116">TEXT</text>
+    <text class="fk" x="16" y="142">FK  id_cliente</text><text class="type" x="210" y="142">INT</text>
+    <text class="attr" x="16" y="168">    id_empleado</text><text class="type" x="210" y="168">INT</text>
+    <text class="attr" x="16" y="194">    total_bs</text><text class="type" x="210" y="194">NUMERIC(14,2)</text>
+    <text class="note" x="16" y="222">Horizontal por departamento_id (N1–N6)</text>
+  </g>
+
+  <!-- DETALLE_VENTA -->
+  <g transform="translate(780,420)">
+    <rect class="entity" width="330" height="240" rx="8"/>
+    <rect class="head" width="330" height="38" rx="8"/><rect class="head" y="30" width="330" height="8"/>
+    <text class="htext" x="16" y="25">DETALLE_VENTA</text>
+    <text class="pk" x="16" y="64">PK  id_detalle</text><text class="type" x="220" y="64">BIGSERIAL</text>
+    <text class="fk" x="16" y="90">FK  id_venta</text><text class="type" x="220" y="90">BIGINT</text>
+    <text class="fk" x="16" y="116">FK  id_producto</text><text class="type" x="220" y="116">INT</text>
+    <text class="attr" x="16" y="142">    cantidad</text><text class="type" x="220" y="142">INT</text>
+    <text class="attr" x="16" y="168">    precio_aplicado</text><text class="type" x="220" y="168">NUMERIC(12,2)</text>
+    <text class="attr" x="16" y="194">    subtotal</text><text class="type" x="220" y="194">NUMERIC(14,2)</text>
+    <text class="note" x="16" y="222">Co-localizado con VENTAS por nodo/depto</text>
+  </g>
+
+  <!-- Relationships -->
+  <path class="rel" d="M720 190 L780 190"/><text class="rtext" x="730" y="182">1 — 0..1</text><text class="rtext" x="728" y="206">perfil financiero</text>
+  <path class="rel" d="M560 350 L560 420"/><text class="rtext" x="568" y="390">1 — N compra</text>
+  <path class="rel" d="M720 540 L780 540"/><text class="rtext" x="730" y="532">1 — N contiene</text>
+  <path class="rel" d="M190 330 L190 380 L945 380 L945 420"/><text class="rtext" x="500" y="372">1 — N referencia</text>
+  <path class="rel" d="M190 600 L190 660"/><text class="rtext" x="198" y="635">1 — N stock</text>
+  <path class="rel" d="M340 750 L360 750 L360 380 L945 380"/>
+  <text class="rtext" x="410" y="742">producto en inventario</text>
+
+  <rect x="1120" y="420" width="250" height="240" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="htext" x="1136" y="448" fill="#0f172a">Vistas globales (N1)</text>
+  <text class="note" x="1136" y="478">ventas_nacionales</text>
+  <text class="note" x="1136" y="502">detalle_venta_nacional</text>
+  <text class="note" x="1136" y="526">clientes_publicos_nacionales</text>
+  <text class="note" x="1136" y="550">join_cliente_lapaz_ventas_tarija</text>
+  <text class="note" x="1136" y="582">Implementadas con postgres_fdw</text>
+  <text class="note" x="1136" y="606">y UNION ALL/JOIN distribuido.</text>
+  <text class="note" x="1136" y="638">Transparencia de localización.</text>
+</svg>

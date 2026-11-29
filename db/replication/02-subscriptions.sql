@@ -1,0 +1,3 @@
+-- Obsoleto: la creación de suscripciones se realiza en bootstrap.sh
+-- (CREATE SUBSCRIPTION no puede ejecutarse dentro de DO/función con create_slot=true,
+-- y cada suscriptor requiere un slot único).

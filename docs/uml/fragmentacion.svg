@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="430" viewBox="0 0 980 430" font-family="Arial, Helvetica, sans-serif">
+  <style>
+    .h{fill:#eff6ff;stroke:#2563eb;stroke-width:1.5}
+    .v{fill:#fef3c7;stroke:#d97706;stroke-width:1.5}
+    .r{fill:#ecfdf5;stroke:#059669;stroke-width:1.5}
+    .box{fill:#f8fafc;stroke:#334155;stroke-width:1.2}
+    .title{font-size:14px;font-weight:700;fill:#0f172a}
+    .t{font-size:12px;font-weight:700;fill:#0f172a}
+    .s{font-size:11px;fill:#334155}
+  </style>
+  <text class="title" x="30" y="30">Estrategias de distribución — Fragmentación horizontal, vertical y replicación</text>
+
+  <rect class="h" x="30" y="55" width="450" height="165" rx="8"/>
+  <text class="t" x="45" y="78">Fragmentación HORIZONTAL (filas) — VENTAS/DETALLE_VENTA</text>
+  <text class="s" x="45" y="98">Criterio: departamento_id. Cada nodo almacena su subconjunto.</text>
+  <rect class="box" x="45" y="108" width="205" height="95" rx="6"/>
+  <text class="s" x="55" y="126">N1 LP: depto LP (9.000 ventas)</text>
+  <text class="s" x="55" y="142">N2 SC: depto SC (18.000)</text>
+  <text class="s" x="55" y="158">N3 CB: depto CB (9.000)</text>
+  <text class="s" x="55" y="174">N4 TJ/CH: (6.000) — incluye Chuquisaca</text>
+  <text class="s" x="55" y="190">N5 OR/PO: (5.000) — incluye Potosí</text>
+  <rect class="box" x="260" y="108" width="205" height="95" rx="6"/>
+  <text class="s" x="270" y="126">N6 BE/PA: (3.000) — incluye Beni</text>
+  <text class="s" x="270" y="146">Total distribuido: 50.000 ventas</text>
+  <text class="s" x="270" y="166">INVENTARIO: local por almacén/nodo</text>
+  <text class="s" x="270" y="186">Autonomía + menor latencia local</text>
+
+  <rect class="v" x="500" y="55" width="450" height="165" rx="8"/>
+  <text class="t" x="515" y="78">Fragmentación VERTICAL (columnas) — CLIENTES</text>
+  <text class="s" x="515" y="98">Clave común: id_cliente. Separación por sensibilidad/uso.</text>
+  <rect class="box" x="515" y="108" width="205" height="95" rx="6"/>
+  <text class="t" x="525" y="126">FC1: datos generales</text>
+  <text class="s" x="525" y="144">id_cliente, nit_ci, razon_social,</text>
+  <text class="s" x="525" y="160">telefono, direccion, departamento_id</text>
+  <text class="s" x="525" y="178">→ N1–N6 (por departamento)</text>
+  <text class="s" x="525" y="194">Facturación local rápida</text>
+  <rect class="box" x="730" y="108" width="205" height="95" rx="6"/>
+  <text class="t" x="740" y="126">FC2: financiero/riesgo</text>
+  <text class="s" x="740" y="144">id_cliente, limite_credito,</text>
+  <text class="s" x="740" y="160">saldo_pendiente, calificacion_riesgo,</text>
+  <text class="s" x="740" y="176">estado_credito</text>
+  <text class="s" x="740" y="194">→ Solo N1 La Paz (auditoría)</text>
+
+  <rect class="r" x="30" y="240" width="920" height="160" rx="8"/>
+  <text class="t" x="45" y="263">Replicación TOTAL + actualización asíncrona — PRODUCTOS_CATALOGO</text>
+  <text class="s" x="45" y="283">Tabla replicada en N1–N6 para lectura local sin depender de red interdepartamental.</text>
+  <rect class="box" x="45" y="295" width="280" height="85" rx="6"/>
+  <text class="s" x="55" y="315">N1 (publicador): catalogo_pub</text>
+  <text class="s" x="55" y="333">Origen de actualizaciones de catálogo</text>
+  <text class="s" x="55" y="351">PostgreSQL logical replication</text>
+  <text class="s" x="55" y="369">wal_level=logical</text>
+  <rect class="box" x="345" y="295" width="590" height="85" rx="6"/>
+  <text class="s" x="355" y="315">N2–N6 (suscriptores): catalogo_sub_n2..n6, slots únicos, copy_data=false (datos iniciales sincronizados)</text>
+  <text class="s" x="355" y="333">Propagación asíncrona de cambios (consistencia eventual para réplicas tras commit en N1)</text>
+  <text class="s" x="355" y="351">Prueba: UPDATE en N1 → verificación en N2/N4/N6 + pg_stat_replication/pg_stat_subscription</text>
+  <text class="s" x="355" y="369">Beneficio: validación de precios/códigos de barra local durante ventas</text>
+</svg>

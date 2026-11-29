@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="860" viewBox="0 0 1200 860" font-family="Arial, Helvetica, sans-serif">
+  <style>
+    .cls{fill:#ffffff;stroke:#334155;stroke-width:1.5}
+    .hdr{fill:#e2e8f0;stroke:#334155;stroke-width:1.5}
+    .frag{fill:#eff6ff;stroke:#2563eb}
+    .vert{fill:#fef3c7;stroke:#d97706}
+    .rep{fill:#ecfdf5;stroke:#059669}
+    .name{font-size:13px;font-weight:700;fill:#0f172a}
+    .attr{font-size:11.5px;fill:#111827}
+    .pk{font-size:11.5px;fill:#111827;font-weight:700}
+    .note{font-size:10.5px;fill:#475569}
+    .title{font-size:16px;font-weight:700;fill:#0f172a}
+    .line{stroke:#475569;stroke-width:1.3;fill:none}
+    .arrow{stroke:#475569;stroke-width:1.3;fill:none;marker-end:url(#m)}
+    .mul{font-size:10.5px;fill:#334155}
+  </style>
+  <defs><marker id="m" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#475569"/></marker></defs>
+  <rect x="10" y="10" width="1180" height="840" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="title" x="30" y="40">UML de Clases / Modelo Lógico de Base de Datos — BoliviaDistribución SGBDD (completo)</text>
+  <text class="note" x="30" y="60">PK = clave primaria, FK = clave foránea. Colores: azul=fragmentación horizontal/local, amarillo=fragmento vertical centralizado, verde=replicación total.</text>
+
+  <!-- PRODUCTOS_CATALOGO -->
+  <rect class="rep" x="40" y="90" width="250" height="170" rx="6"/>
+  <rect class="hdr" x="40" y="90" width="250" height="28" rx="6"/>
+  <text class="name" x="55" y="109">PRODUCTOS_CATALOGO (Réplica total)</text>
+  <text class="pk" x="55" y="132">+ id_producto: SERIAL PK</text>
+  <text class="attr" x="55" y="150">+ codigo_barras: TEXT UNIQUE</text>
+  <text class="attr" x="55" y="168">+ nombre: TEXT</text>
+  <text class="attr" x="55" y="186">+ descripcion: TEXT</text>
+  <text class="attr" x="55" y="204">+ precio_unitario: NUMERIC(12,2)</text>
+  <text class="attr" x="55" y="222">+ categoria: TEXT</text>
+  <text class="note" x="55" y="244">N1–N6. Pub: catalogo_pub (N1). Sub: N2–N6.</text>
+
+  <!-- CLIENTES_DATOS_GENERALES -->
+  <rect class="frag" x="340" y="90" width="290" height="170" rx="6"/>
+  <rect class="hdr" x="340" y="90" width="290" height="28" rx="6"/>
+  <text class="name" x="355" y="109">CLIENTES_DATOS_GENERALES (FC1)</text>
+  <text class="pk" x="355" y="132">+ id_cliente: INT PK</text>
+  <text class="attr" x="355" y="150">+ nit_ci: TEXT</text>
+  <text class="attr" x="355" y="168">+ razon_social: TEXT</text>
+  <text class="attr" x="355" y="186">+ telefono: TEXT</text>
+  <text class="attr" x="355" y="204">+ direccion: TEXT</text>
+  <text class="attr" x="355" y="222">+ departamento_id: TEXT (FK lógica)</text>
+  <text class="note" x="355" y="244">Fragmentado horizontalmente por departamento en N1–N6.</text>
+
+  <!-- CLIENTES_FINANCIERO -->
+  <rect class="vert" x="680" y="90" width="290" height="170" rx="6"/>
+  <rect class="hdr" x="680" y="90" width="290" height="28" rx="6"/>
+  <text class="name" x="695" y="109">CLIENTES_FINANCIERO (FC2)</text>
+  <text class="pk" x="695" y="132">+ id_cliente: INT PK/FK lógica</text>
+  <text class="attr" x="695" y="150">+ limite_credito: NUMERIC(14,2)</text>
+  <text class="attr" x="695" y="168">+ saldo_pendiente: NUMERIC(14,2)</text>
+  <text class="attr" x="695" y="186">+ calificacion_riesgo: TEXT</text>
+  <text class="attr" x="695" y="204">+ estado_credito: TEXT</text>
+  <text class="note" x="695" y="244">Solo N1 (La Paz). Seguridad/auditoría/crédito.</text>
+
+  <!-- DEPARTAMENTOS -->
+  <rect class="frag" x="1010" y="90" width="160" height="110" rx="6"/>
+  <rect class="hdr" x="1010" y="90" width="160" height="28" rx="6"/>
+  <text class="name" x="1020" y="109">DEPARTAMENTOS</text>
+  <text class="pk" x="1020" y="132">+ departamento_id PK</text>
+  <text class="attr" x="1020" y="150">+ nombre: TEXT</text>
+  <text class="attr" x="1020" y="168">+ nodo_id: INT</text>
+  <text class="note" x="1020" y="188">Catálogo local.</text>
+
+  <!-- VENTAS -->
+  <rect class="frag" x="340" y="330" width="290" height="190" rx="6"/>
+  <rect class="hdr" x="340" y="330" width="290" height="28" rx="6"/>
+  <text class="name" x="355" y="349">VENTAS (frag. horizontal)</text>
+  <text class="pk" x="355" y="372">+ id_venta: BIGSERIAL PK</text>
+  <text class="attr" x="355" y="390">+ fecha_hora: TIMESTAMP</text>
+  <text class="attr" x="355" y="408">+ departamento_id: TEXT</text>
+  <text class="attr" x="355" y="426">+ id_cliente: INT (FK lógica)</text>
+  <text class="attr" x="355" y="444">+ id_empleado: INT</text>
+  <text class="attr" x="355" y="462">+ total_bs: NUMERIC(14,2)</text>
+  <text class="note" x="355" y="486">LP→N1, SC→N2, CB→N3, TJ/CH→N4, OR/PO→N5, BE/PA→N6.</text>
+  <text class="note" x="355" y="502">Total distribuido: 50.000 registros.</text>
+
+  <!-- DETALLE_VENTA -->
+  <rect class="frag" x="680" y="330" width="290" height="190" rx="6"/>
+  <rect class="hdr" x="680" y="330" width="290" height="28" rx="6"/>
+  <text class="name" x="695" y="349">DETALLE_VENTA (frag. horizontal)</text>
+  <text class="pk" x="695" y="372">+ id_detalle: BIGSERIAL PK</text>
+  <text class="attr" x="695" y="390">+ id_venta: BIGINT (FK local)</text>
+  <text class="attr" x="695" y="408">+ id_producto: INT (ref. catálogo)</text>
+  <text class="attr" x="695" y="426">+ cantidad: INT</text>
+  <text class="attr" x="695" y="444">+ precio_aplicado: NUMERIC(12,2)</text>
+  <text class="attr" x="695" y="462">+ subtotal: NUMERIC(14,2)</text>
+  <text class="note" x="695" y="486">Co-localizado con VENTAS del mismo nodo/departamento.</text>
+
+  <!-- ALMACENES -->
+  <rect class="frag" x="40" y="330" width="250" height="150" rx="6"/>
+  <rect class="hdr" x="40" y="330" width="250" height="28" rx="6"/>
+  <text class="name" x="55" y="349">ALMACENES</text>
+  <text class="pk" x="55" y="372">+ id_almacen: SERIAL PK</text>
+  <text class="attr" x="55" y="390">+ nombre_almacen: TEXT</text>
+  <text class="attr" x="55" y="408">+ departamento_id: TEXT</text>
+  <text class="attr" x="55" y="426">+ direccion: TEXT</text>
+  <text class="note" x="55" y="454">Local por nodo.</text>
+
+  <!-- INVENTARIO -->
+  <rect class="frag" x="40" y="540" width="250" height="150" rx="6"/>
+  <rect class="hdr" x="40" y="540" width="250" height="28" rx="6"/>
+  <text class="name" x="55" y="559">INVENTARIO (local)</text>
+  <text class="pk" x="55" y="582">+ id_almacen: INT PK/FK</text>
+  <text class="pk" x="55" y="600">+ id_producto: INT PK/ref.</text>
+  <text class="attr" x="55" y="618">+ stock_actual: INT</text>
+  <text class="attr" x="55" y="636">+ stock_minimo: INT</text>
+  <text class="note" x="55" y="662">Stock físico local. Traspasos inter-nodo: 2PC.</text>
+
+  <!-- OPERACIONES_LOG -->
+  <rect class="frag" x="340" y="580" width="290" height="110" rx="6"/>
+  <rect class="hdr" x="340" y="580" width="290" height="28" rx="6"/>
+  <text class="name" x="355" y="599">OPERACIONES_LOG</text>
+  <text class="pk" x="355" y="622">+ id: BIGSERIAL PK</text>
+  <text class="attr" x="355" y="640">+ tipo: TEXT</text>
+  <text class="attr" x="355" y="658">+ detalle: JSONB</text>
+  <text class="attr" x="355" y="676">+ creado_en: TIMESTAMP</text>
+
+  <!-- VISTAS GLOBALES -->
+  <rect x="680" y="580" width="490" height="190" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <rect class="hdr" x="680" y="580" width="490" height="28" rx="6"/>
+  <text class="name" x="695" y="599">VISTAS GLOBALES / TRANSPARENCIA (N1, postgres_fdw)</text>
+  <text class="attr" x="695" y="626">+ ventas_nacionales: UNION ALL ventas N1–N6 (nodo_origen, nodo, columnas de ventas)</text>
+  <text class="attr" x="695" y="646">+ detalle_venta_nacional: consolidación global de detalle</text>
+  <text class="attr" x="695" y="666">+ clientes_publicos_nacionales: consolidación FC1 global</text>
+  <text class="attr" x="695" y="686">+ join_cliente_lapaz_ventas_tarija: JOIN distribuido (FC2 en N1 + ventas remotas N4)</text>
+  <text class="note" x="695" y="712">Esquemas remotos: remoto_n2..remoto_n6. Oculta localización/fragmentación al analista.</text>
+  <text class="note" x="695" y="730">Consulta transparente: SELECT * FROM ventas_nacionales;</text>
+
+  <!-- relationships -->
+  <line class="line" x1="630" y1="175" x2="680" y2="175"/>
+  <text class="mul" x="638" y="168">1</text><text class="mul" x="662" y="168">0..1</text>
+  <text class="note" x="632" y="190">id_cliente</text>
+
+  <line class="arrow" x1="485" y1="260" x2="485" y2="330"/>
+  <text class="mul" x="492" y="285">1</text><text class="mul" x="492" y="318">*</text>
+  <text class="note" x="498" y="300">compra</text>
+
+  <line class="arrow" x1="630" y1="425" x2="680" y2="425"/>
+  <text class="mul" x="638" y="418">1</text><text class="mul" x="662" y="418">*</text>
+  <text class="note" x="638" y="440">contiene</text>
+
+  <line class="arrow" x1="165" y1="260" x2="165" y2="320"/>
+  <line class="arrow" x1="165" y1="320" x2="720" y2="320"/>
+  <line class="line" x1="720" y1="320" x2="720" y2="330"/>
+  <text class="mul" x="172" y="285">1</text><text class="mul" x="708" y="318">*</text>
+  <text class="note" x="350" y="314">referencia producto</text>
+
+  <line class="arrow" x1="165" y1="480" x2="165" y2="540"/>
+  <text class="mul" x="172" y="505">1</text><text class="mul" x="172" y="528">*</text>
+  <text class="note" x="178" y="515">stock</text>
+
+  <line class="arrow" x1="165" y1="260" x2="165" y2="540"/>
+  <text class="note" x="52" y="500">catálogo</text>
+
+  <line class="arrow" x1="1010" y1="175" x2="630" y2="175"/>
+  <line class="line" x1="630" y1="175" x2="630" y2="408"/>
+  <line class="line" x1="630" y1="408" x2="630" y2="408"/>
+  <text class="note" x="760" y="205">departamento_id / contexto</text>
+
+  <rect x="40" y="720" width="600" height="110" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text class="name" x="55" y="742">Leyenda de distribución</text>
+  <rect x="55" y="752" width="16" height="12" class="rep"/><text class="note" x="78" y="762">Replicación total en N1–N6 (productos_catalogo), actualización pub/sub asíncrona desde N1.</text>
+  <rect x="55" y="772" width="16" height="12" class="frag"/><text class="note" x="78" y="782">Fragmentación horizontal/local por departamento o nodo (FC1, ventas, detalle, almacenes, inventario, logs).</text>
+  <rect x="55" y="792" width="16" height="12" class="vert"/><text class="note" x="78" y="802">Fragmentación vertical centralizada (FC2 clientes_financiero solo en N1).</text>
+  <rect x="55" y="812" width="16" height="12" fill="#f5f3ff" stroke="#7c3aed"/><text class="note" x="78" y="822">Vistas globales/transparencia en N1 mediante postgres_fdw (consultas distribuidas).</text>
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="700" viewBox="0 0 1400 700" font-family="Arial, Helvetica, sans-serif">
+  <style>
+    .title{fill:#0f172a;font-size:20px;font-weight:700}
+    .sub{fill:#475569;font-size:13px}
+    .ui{fill:#eff6ff;stroke:#2563eb;stroke-width:1.6}
+    .be{fill:#eef2ff;stroke:#4f46e5;stroke-width:1.6}
+    .db{fill:#ecfdf5;stroke:#059669;stroke-width:1.6}
+    .bs{fill:#fff7ed;stroke:#ea580c;stroke-width:1.6}
+    .n{fill:#ffffff;stroke:#059669;stroke-width:1.2}
+    .name{fill:#0f172a;font-size:14px;font-weight:700}
+    .s{fill:#334155;font-size:12.5px}
+    .flow{stroke:#475569;stroke-width:1.5;fill:none;marker-end:url(#a)}
+  </style>
+  <defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#475569"/></marker></defs>
+  <rect width="1400" height="700" fill="#fff"/>
+  <text class="title" x="40" y="42">Diagrama de Componentes — Arquitectura del Sistema</text>
+  <text class="sub" x="40" y="66">Separación por responsabilidades: presentación, coordinación, datos distribuidos y servicios de bootstrap.</text>
+
+  <rect class="ui" x="40" y="100" width="330" height="220" rx="10"/>
+  <text class="name" x="62" y="130">Frontend (React + TypeScript + R3F)</text>
+  <text class="s" x="62" y="162">• Mapa Bolivia (asset original) y 6 nodos</text>
+  <text class="s" x="62" y="186">• Estado LIVE/DEMO, métricas y actividad</text>
+  <text class="s" x="62" y="210">• Laboratorio 2PC (fases visibles)</text>
+  <text class="s" x="62" y="234">• Pestaña Bases de datos (fragmentación)</text>
+  <text class="s" x="62" y="258">• WebSocket: snapshots, eventos, start_transfer</text>
+  <text class="s" x="62" y="290">Despliegue: Nginx :5173</text>
+
+  <rect class="be" x="440" y="100" width="340" height="220" rx="10"/>
+  <text class="name" x="462" y="130">Backend Coordinador (Node.js)</text>
+  <text class="s" x="462" y="162">• API /health + WebSocket /ws</text>
+  <text class="s" x="462" y="186">• Sondeo de nodos y construcción de snapshot</text>
+  <text class="s" x="462" y="210">• db_preview: ventas/detalle por departamento,</text>
+  <text class="s" x="462" y="228">  inventario, catálogo, clientes, financiero N1</text>
+  <text class="s" x="462" y="252">• Coordinación 2PC: PREPARE / COMMIT / ROLLBACK PREPARED</text>
+  <text class="s" x="462" y="290">Despliegue: :8080</text>
+
+  <rect class="bs" x="850" y="100" width="240" height="100" rx="10"/>
+  <text class="name" x="872" y="130">federation (bootstrap)</text>
+  <text class="s" x="872" y="158">Configura postgres_fdw en N1</text>
+  <text class="s" x="872" y="182">Crea vistas globales y JOIN distribuido</text>
+
+  <rect class="bs" x="1120" y="100" width="240" height="100" rx="10"/>
+  <text class="name" x="1142" y="130">replication (bootstrap)</text>
+  <text class="s" x="1142" y="158">Publicación catalogo_pub en N1</text>
+  <text class="s" x="1142" y="182">Suscripciones catalogo_sub_n2..n6</text>
+
+  <rect class="ui" x="850" y="230" width="510" height="90" rx="10"/>
+  <text class="name" x="872" y="260">Adminer (administración SQL)</text>
+  <text class="s" x="872" y="288">Consulta manual de nodos N1–N6, verificación de fragmentos, vistas FDW y pub/sub. Puerto :8081.</text>
+
+  <path class="flow" d="M370 210 L440 210"/><text class="s" x="378" y="200">WS / HTTP</text>
+
+  <rect class="db" x="40" y="370" width="1320" height="290" rx="10"/>
+  <text class="name" x="62" y="402">Capa de datos distribuida (PostgreSQL 16, red bddnet)</text>
+
+  <rect class="n" x="62" y="430" width="200" height="120" rx="8"/><text class="s" x="74" y="454"><tspan font-weight="700">N1 n1_lp (LP)</tspan></text><text class="s" x="74" y="476">Ventas LP, FC1 LP</text><text class="s" x="74" y="496">FC2 financiero (solo N1)</text><text class="s" x="74" y="516">FDW + vistas globales</text><text class="s" x="74" y="536">catalogo_pub</text>
+  <rect class="n" x="277" y="430" width="200" height="120" rx="8"/><text class="s" x="289" y="454"><tspan font-weight="700">N2 n2_sc (SC)</tspan></text><text class="s" x="289" y="476">Ventas SC, FC1 SC</text><text class="s" x="289" y="496">Inventario local</text><text class="s" x="289" y="516">Catálogo réplica</text><text class="s" x="289" y="536">catalogo_sub_n2</text>
+  <rect class="n" x="492" y="430" width="200" height="120" rx="8"/><text class="s" x="504" y="454"><tspan font-weight="700">N3 n3_cb (CB)</tspan></text><text class="s" x="504" y="476">Ventas CB, FC1 CB</text><text class="s" x="504" y="496">Hub / traspasos 2PC</text><text class="s" x="504" y="516">Catálogo réplica</text><text class="s" x="504" y="536">catalogo_sub_n3</text>
+  <rect class="n" x="707" y="430" width="200" height="120" rx="8"/><text class="s" x="719" y="454"><tspan font-weight="700">N4 n4_tj (TJ,CH)</tspan></text><text class="s" x="719" y="476">Ventas TJ/CH</text><text class="s" x="719" y="496">Incluye Chuquisaca</text><text class="s" x="719" y="516">Catálogo réplica</text><text class="s" x="719" y="536">catalogo_sub_n4</text>
+  <rect class="n" x="922" y="430" width="200" height="120" rx="8"/><text class="s" x="934" y="454"><tspan font-weight="700">N5 n5_or (OR,PO)</tspan></text><text class="s" x="934" y="476">Ventas OR/PO</text><text class="s" x="934" y="496">Incluye Potosí</text><text class="s" x="934" y="516">Catálogo réplica</text><text class="s" x="934" y="536">catalogo_sub_n5</text>
+  <rect class="n" x="1137" y="430" width="200" height="120" rx="8"/><text class="s" x="1149" y="454"><tspan font-weight="700">N6 n6_be (BE,PA)</tspan></text><text class="s" x="1149" y="476">Ventas BE/PA</text><text class="s" x="1149" y="496">Incluye Beni</text><text class="s" x="1149" y="516">Catálogo réplica</text><text class="s" x="1149" y="536">catalogo_sub_n6</text>
+
+  <path class="flow" d="M610 320 L610 350 L162 350 L162 430"/>
+  <path class="flow" d="M610 320 L610 350 L377 350 L377 430"/>
+  <path class="flow" d="M610 320 L610 350 L592 350 L592 430"/>
+  <path class="flow" d="M610 320 L610 350 L807 350 L807 430"/>
+  <path class="flow" d="M610 320 L610 350 L1022 350 L1022 430"/>
+  <path class="flow" d="M610 320 L610 350 L1237 350 L1237 430"/>
+  <text class="s" x="620" y="344">SQL / 2PC / snapshots (pg)</text>
+
+  <text class="s" x="62" y="590">Flujos principales: (1) 2PC para traspasos entre nodos. (2) Publicación/suscripción asíncrona del catálogo desde N1. (3) FDW en N1 para transparencia de consultas globales.</text>
+  <text class="s" x="62" y="616">Autonomía local: la caída de un nodo (ej. docker stop bd_n6_beni) no detiene a los demás; los 2PC que dependen del nodo caído abortan.</text>
+</svg>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" font-family="Arial, Helvetica, sans-serif">
+  <style>
+    .n{fill:#ffffff;stroke:#334155;stroke-width:1.5}
+    .h{fill:#e0f2fe}
+    .title{font-size:16px;font-weight:700} .name{font-size:13px;font-weight:700} .s{font-size:11px;fill:#334155} .b{font-size:11px;font-weight:700}
+  </style>
+  <rect x="10" y="10" width="1180" height="600" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="title" x="30" y="38">Distribución por nodo — Fragmentación, replicación y centralización (punto por punto)</text>
+
+  <g transform="translate(30,60)">
+    <rect class="n" width="360" height="250" rx="8"/><rect width="360" height="30" rx="8" fill="#e2e8f0"/>
+    <text class="name" x="12" y="20">N1 — La Paz (n1_lp, :54321) · Coordinador</text>
+    <text class="s" x="12" y="52"><tspan class="b">Depto:</tspan> LP</text>
+    <text class="s" x="12" y="70"><tspan class="b">Horizontal:</tspan> VENTAS/DETALLE_VENTA LP (9.000 ventas)</text>
+    <text class="s" x="12" y="88"><tspan class="b">Inventario:</tspan> almacén local LP</text>
+    <text class="s" x="12" y="106"><tspan class="b">FC1 clientes:</tspan> clientes_datos_generales LP</text>
+    <text class="s" x="12" y="124"><tspan class="b">FC2 financiero:</tspan> clientes_financiero (SOLO N1, centralizado)</text>
+    <text class="s" x="12" y="142"><tspan class="b">Catálogo:</tspan> productos_catalogo replicado + PUBLICACIÓN catalogo_pub</text>
+    <text class="s" x="12" y="160"><tspan class="b">Transparencia:</tspan> postgres_fdw a N2–N6; vistas ventas_nacionales, JOIN distribuido</text>
+    <text class="s" x="12" y="178"><tspan class="b">Rol:</tspan> administración, auditoría, facturación central, coordinación 2PC</text>
+  </g>
+  <g transform="translate(410,60)">
+    <rect class="n" width="360" height="250" rx="8"/><rect width="360" height="30" rx="8" fill="#e2e8f0"/>
+    <text class="name" x="12" y="20">N2 — Santa Cruz (n2_sc, :54322)</text>
+    <text class="s" x="12" y="52"><tspan class="b">Depto:</tspan> SC</text>
+    <text class="s" x="12" y="70"><tspan class="b">Horizontal:</tspan> VENTAS/DETALLE_VENTA SC (18.000, alto volumen)</text>
+    <text class="s" x="12" y="88"><tspan class="b">Inventario:</tspan> almacén local SC</text>
+    <text class="s" x="12" y="106"><tspan class="b">FC1 clientes:</tspan> clientes_datos_generales SC</text>
+    <text class="s" x="12" y="124"><tspan class="b">FC2 financiero:</tspan> no (centralizado en N1)</text>
+    <text class="s" x="12" y="142"><tspan class="b">Catálogo:</tspan> réplica + SUSCRIPCIÓN catalogo_sub_n2 (asíncrona)</text>
+    <text class="s" x="12" y="160"><tspan class="b">Rol:</tspan> agroindustria/retail, operaciones locales</text>
+  </g>
+  <g transform="translate(790,60)">
+    <rect class="n" width="380" height="250" rx="8"/><rect width="380" height="30" rx="8" fill="#e2e8f0"/>
+    <text class="name" x="12" y="20">N3 — Cochabamba (n3_cb, :54323)</text>
+    <text class="s" x="12" y="52"><tspan class="b">Depto:</tspan> CB</text>
+    <text class="s" x="12" y="70"><tspan class="b">Horizontal:</tspan> VENTAS/DETALLE_VENTA CB (9.000)</text>
+    <text class="s" x="12" y="88"><tspan class="b">Inventario:</tspan> almacén local CB</text>
+    <text class="s" x="12" y="106"><tspan class="b">FC1 clientes:</tspan> clientes_datos_generales CB</text>
+    <text class="s" x="12" y="124"><tspan class="b">Catálogo:</tspan> réplica + catalogo_sub_n3</text>
+    <text class="s" x="12" y="142"><tspan class="b">Rol:</tspan> hub de distribución, traspasos interdepartamentales (2PC)</text>
+  </g>
+
+  <g transform="translate(30,330)">
+    <rect class="n" width="360" height="260" rx="8"/><rect width="360" height="30" rx="8" fill="#e2e8f0"/>
+    <text class="name" x="12" y="20">N4 — Tarija (n4_tj, :54324) · Sub-nodo Sur</text>
+    <text class="s" x="12" y="52"><tspan class="b">Deptos cubiertos:</tspan> TJ (Tarija), CH (Chuquisaca)</text>
+    <text class="s" x="12" y="70"><tspan class="b">Horizontal:</tspan> VENTAS/DETALLE_VENTA TJ y CH (6.000 total)</text>
+    <text class="s" x="12" y="88"><tspan class="b">Fragmento por depto:</tspan> registros con departamento_id = TJ o CH</text>
+    <text class="s" x="12" y="106"><tspan class="b">Inventario:</tspan> almacenes/local TJ/CH</text>
+    <text class="s" x="12" y="124"><tspan class="b">FC1 clientes:</tspan> clientes TJ/CH</text>
+    <text class="s" x="12" y="142"><tspan class="b">Catálogo:</tspan> réplica + catalogo_sub_n4</text>
+    <text class="s" x="12" y="160"><tspan class="b">Ejemplo PDF:</tspan> ventas de Tarija/N4 usadas en JOIN distribuido con datos en La Paz</text>
+  </g>
+  <g transform="translate(410,330)">
+    <rect class="n" width="360" height="260" rx="8"/><rect width="360" height="30" rx="8" fill="#e2e8f0"/>
+    <text class="name" x="12" y="20">N5 — Oruro (n5_or, :54325) · Occidente</text>
+    <text class="s" x="12" y="52"><tspan class="b">Deptos cubiertos:</tspan> OR (Oruro), PO (Potosí)</text>
+    <text class="s" x="12" y="70"><tspan class="b">Horizontal:</tspan> VENTAS/DETALLE_VENTA OR y PO (5.000)</text>
+    <text class="s" x="12" y="88"><tspan class="b">Fragmento por depto:</tspan> departamento_id = OR o PO</text>
+    <text class="s" x="12" y="106"><tspan class="b">Inventario:</tspan> stock local/regional</text>
+    <text class="s" x="12" y="124"><tspan class="b">FC1 clientes:</tspan> clientes OR/PO</text>
+    <text class="s" x="12" y="142"><tspan class="b">Catálogo:</tspan> réplica + catalogo_sub_n5</text>
+    <text class="s" x="12" y="160"><tspan class="b">Rol:</tspan> importaciones, aduana interior, stock pesado</text>
+  </g>
+  <g transform="translate(790,330)">
+    <rect class="n" width="380" height="260" rx="8"/><rect width="380" height="30" rx="8" fill="#e2e8f0"/>
+    <text class="name" x="12" y="20">N6 — Beni (n6_be, :54326) · Oriente/Amazonía</text>
+    <text class="s" x="12" y="52"><tspan class="b">Deptos cubiertos:</tspan> BE (Beni), PA (Pando)</text>
+    <text class="s" x="12" y="70"><tspan class="b">Horizontal:</tspan> VENTAS/DETALLE_VENTA BE y PA (3.000)</text>
+    <text class="s" x="12" y="88"><tspan class="b">Fragmento por depto:</tspan> departamento_id = BE o PA</text>
+    <text class="s" x="12" y="106"><tspan class="b">Inventario:</tspan> stock local/regional</text>
+    <text class="s" x="12" y="124"><tspan class="b">FC1 clientes:</tspan> clientes BE/PA</text>
+    <text class="s" x="12" y="142"><tspan class="b">Catálogo:</tspan> réplica + catalogo_sub_n6</text>
+    <text class="s" x="12" y="160"><tspan class="b">Rol/prueba:</tspan> bajo ancho de banda; caso PDF de traspaso SC→Beni y rollback si N6 cae</text>
+  </g>
+</svg>
